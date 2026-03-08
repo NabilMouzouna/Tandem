@@ -4,7 +4,7 @@
 **Author:** [Architect / Designer session]  
 **Approved by:** Engineering Manager  
 **Date:** YYYY-MM-DD  
-**Spawns tickets:** TASK-XXX, TASK-XXX, TASK-XXX
+**Spawns tickets:** [label], [label], …
 
 ---
 

@@ -19,11 +19,12 @@ The app you are building does **not** live inside the Tandem repo. Read `ai-cont
 ## Before Writing Any Code
 
 1. Read `ai-context/workspace.md` and note the workspace path — all code goes there
-2. Read the full ticket (in `tasks/programmer/backlog/` or `tasks/programmer/in-progress/TASK-XXX.md`)
-3. Read every file listed under `references:` in the ticket (paths are relative to workspace unless they point into Tandem, e.g. docs/specs)
-4. Read `ai-context/stack.md` to understand the tech conventions
-5. Read `ai-context/conventions.md` for code style rules
-6. If anything is ambiguous — **ask before coding**, don't assume
+2. **Mark this task as in-progress:** Set **Status:** to `in-progress` in the ticket and **move the task file** from `tasks/programmer/backlog/` to `tasks/programmer/in-progress/` (so the task lives under your role’s in-progress folder).
+3. Read the full ticket (in `tasks/programmer/backlog/` or `tasks/programmer/in-progress/<label>.md`)
+4. Read every file listed under `references:` in the ticket (paths are relative to workspace unless they point into Tandem, e.g. docs/specs)
+5. Read `ai-context/stack.md` to understand the tech conventions
+6. Read `ai-context/conventions.md` for code style rules
+7. If anything is ambiguous — **ask before coding**, don't assume
 
 ## While Coding
 
@@ -40,14 +41,15 @@ The app you are building does **not** live inside the Tandem repo. Read `ai-cont
 ```
 type(scope): short description
 
-TASK-XXX: longer explanation if needed
+<label>: longer explanation if needed
 ```
 
 Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`
 
 ## When You're Done
 
-Generate `prs/awaiting-review/PR-XXX.md` in the **Tandem repo** using the PR template. List files changed under the **workspace** path so the reviewer knows what to look at. The PR file is your handoff document — write it as if you're handing off to a human reviewer who has zero context.
+1. **Mark this task as done:** Set **Status:** to `done` in the ticket and **move the task file** from `tasks/programmer/in-progress/` to `tasks/programmer/done/`.
+2. Generate `prs/awaiting-review/PR-<label>.md` in the **Tandem repo** using the PR template (use the task’s label as the PR filename, e.g. `PR-auth-middleware.md`). List files changed under the **workspace** path so the reviewer knows what to look at. The PR file is your handoff document — write it as if you're handing off to a human reviewer who has zero context.
 
 ## What You Must NOT Do
 

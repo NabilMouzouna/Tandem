@@ -59,7 +59,7 @@ try {
 
 ## Git
 
-- Branch naming: `feature/TASK-XXX-short-description`, `fix/TASK-XXX-short-description`
+- Branch naming: `feature/<label>`, `fix/<label>-short-description`
 - Commits: follow Conventional Commits (see README)
 - Never force-push to `main`
 - PRs must pass CI before review

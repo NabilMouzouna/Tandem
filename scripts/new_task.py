@@ -12,7 +12,7 @@ from datetime import datetime
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TASKS_ROOT = REPO_ROOT / "tasks"
-ROLES = ["programmer", "architect", "designer", "tester", "reviewer"]
+ROLES = ["programmer", "architect", "designer", "reviewer"]
 STAGES = ["backlog", "in-progress", "done"]
 
 
@@ -73,29 +73,17 @@ def infer_role(title: str, description: str) -> str:
         return "architect"
     if any(w in text for w in ["review", "pr review", "code review"]):
         return "reviewer"
-    if any(w in text for w in ["qa", "test plan", "test coverage", "e2e", "manual test"]) and "implement" not in text:
-        return "tester"
     return "programmer"
 
 
-def next_task_number() -> int:
+def unique_slug(base_slug: str, directory: Path) -> str:
+    """Return base_slug or base_slug-2, base_slug-3, ... so the file doesn't exist."""
+    candidate = base_slug
     n = 1
-    for p in TASKS_ROOT.rglob("TASK-*.md"):
-        if "TEMPLATE" in p.name:
-            continue
-        try:
-            num = int(p.stem.split("-")[1])
-            n = max(n, num + 1)
-        except (IndexError, ValueError):
-            pass
-    if (TASKS_ROOT / "unassigned" / "backlog").exists():
-        for p in (TASKS_ROOT / "unassigned" / "backlog").glob("TASK-*.md"):
-            try:
-                num = int(p.stem.split("-")[1])
-                n = max(n, num + 1)
-            except (IndexError, ValueError):
-                pass
-    return n
+    while (directory / f"{candidate}.md").exists():
+        n += 1
+        candidate = f"{base_slug}-{n}"
+    return candidate
 
 
 def run_interactive() -> None:
@@ -113,28 +101,26 @@ def run_interactive() -> None:
         ac_lines = "\n".join("- [ ] " + line for line in ac_lines.splitlines() if line.strip())
     task_type = _prompt("Type (feature | bug | refactor | chore | spike)", "feature")
     priority = _prompt("Priority (low | medium | high | critical)", "medium")
-    assignee = _prompt("Assigned to (programmer | architect | designer | tester | reviewer; leave blank to infer)", "")
+    assignee = _prompt("Assigned to (programmer | architect | designer | reviewer; leave blank to infer)", "")
     if assignee and assignee not in ROLES:
         assignee = infer_role(title, description)
     if not assignee:
         assignee = infer_role(title, description)
         _print(f"Inferred role: {assignee} (from title/description)")
 
-    num = next_task_number()
-    num_str = f"{num:03d}"
-    task_id = f"TASK-{num_str}"
     slug = slugify(title)
-    branch = f"feature/{task_id}-{slug}"
-    date = datetime.now().strftime("%Y-%m-%d")
     out_dir = TASKS_ROOT / assignee / "backlog"
     out_dir.mkdir(parents=True, exist_ok=True)
-    filepath = out_dir / f"{task_id}.md"
+    label = unique_slug(slug, out_dir)
+    branch = f"feature/{label}"
+    date = datetime.now().strftime("%Y-%m-%d")
+    filepath = out_dir / f"{label}.md"
 
     if filepath.exists():
         _print(f"Task already exists: {filepath}. Use a different number or move the existing file.")
         return
 
-    body = f"""# {task_id}: {title}
+    body = f"""# {label}: {title}
 
 **Status:** backlog
 **Priority:** {priority}
@@ -183,7 +169,7 @@ def run_interactive() -> None:
 
 - [ ] Code written and follows conventions
 - [ ] Tests written and passing
-- [ ] PR opened with PR-{num_str}.md
+- [ ] PR opened with prs/awaiting-review/PR-{label}.md
 - [ ] No merge conflicts with main
 - [ ] Engineering manager approved
 """
@@ -191,38 +177,36 @@ def run_interactive() -> None:
     filepath.write_text(body, encoding="utf-8")
     _print(f"Created: {filepath}\n  Branch: {branch}", "success")
     next_steps = (
-        f"1. Task is in [bold]tasks/{assignee}/backlog/[/bold]. Move to tasks/{assignee}/in-progress/ when starting.\n"
+        f"1. Task is in [bold]tasks/{assignee}/backlog/[/bold]. When starting: mark status in-progress and move to tasks/{assignee}/in-progress/.\n"
         f"2. Create branch in workspace: [bold]git checkout -b {branch}[/bold]\n"
-        f"3. Open Cursor with [bold].cursor/rules/{assignee}.mdc[/bold] and this task file. Tell the AI: \"Pick up {task_id} and implement it.\""
+        f"3. Open Cursor with [bold].cursor/rules/{assignee}.mdc[/bold] and this task file. Tell the AI: \"Pick up {label} and implement it.\""
     )
     _print(next_steps.replace("[bold]", "").replace("[/bold]", ""), "next")
 
 
 def run_cli() -> None:
     if len(sys.argv) < 3:
-        print("Usage: python scripts/new_task.py <number> <title> [type] [priority] [role]")
+        print("Usage: python scripts/new_task.py <title> [type] [priority] [role]")
         print("       python scripts/new_task.py   (interactive: fill all details, role inferred)")
-        print('Example: python scripts/new_task.py 7 "Implement auth middleware" feature high programmer')
+        print('Example: python scripts/new_task.py "Implement auth middleware" feature high programmer')
         sys.exit(1)
-    num = int(sys.argv[1])
-    title = sys.argv[2]
-    task_type = sys.argv[3] if len(sys.argv) > 3 else "feature"
-    priority = sys.argv[4] if len(sys.argv) > 4 else "medium"
-    assignee = sys.argv[5] if len(sys.argv) > 5 else "programmer"
+    title = sys.argv[1]
+    task_type = sys.argv[2] if len(sys.argv) > 2 else "feature"
+    priority = sys.argv[3] if len(sys.argv) > 3 else "medium"
+    assignee = sys.argv[4] if len(sys.argv) > 4 else "programmer"
     if assignee not in ROLES:
         assignee = "programmer"
-    num_str = f"{num:03d}"
-    task_id = f"TASK-{num_str}"
     slug = slugify(title)
-    branch = f"feature/{task_id}-{slug}"
-    date = datetime.now().strftime("%Y-%m-%d")
     out_dir = TASKS_ROOT / assignee / "backlog"
     out_dir.mkdir(parents=True, exist_ok=True)
-    filepath = out_dir / f"{task_id}.md"
+    label = unique_slug(slug, out_dir)
+    branch = f"feature/{label}"
+    date = datetime.now().strftime("%Y-%m-%d")
+    filepath = out_dir / f"{label}.md"
     if filepath.exists():
         print(f"Task already exists: {filepath}")
         sys.exit(1)
-    body = f"""# {task_id}: {title}
+    body = f"""# {label}: {title}
 
 **Status:** backlog
 **Priority:** {priority}
@@ -272,18 +256,18 @@ def run_cli() -> None:
 
 - [ ] Code written and follows conventions
 - [ ] Tests written and passing
-- [ ] PR opened with PR-{num_str}.md
+- [ ] PR opened with prs/awaiting-review/PR-{label}.md
 - [ ] No merge conflicts with main
 - [ ] Engineering manager approved
 """
     filepath.write_text(body, encoding="utf-8")
     print(f"Created: {filepath}")
     print(f"  Branch: {branch}")
-    print(f"  Next: move to in-progress when starting; open .cursor/rules/{assignee}.mdc + this task in Cursor.")
+    print(f"  Next: when starting, mark in-progress and move to tasks/{assignee}/in-progress/; open .cursor/rules/{assignee}.mdc + this task in Cursor.")
 
 
 def main() -> None:
-    if len(sys.argv) >= 3 and sys.argv[1].isdigit():
+    if len(sys.argv) >= 2 and not sys.argv[1].isdigit():
         run_cli()
     else:
         run_interactive()

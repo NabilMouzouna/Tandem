@@ -7,7 +7,6 @@ Tasks are grouped by **assignee role** so each AI session only needs to look in 
 | **Programmer** | `tasks/programmer/` |
 | **Architect** | `tasks/architect/` |
 | **Designer** | `tasks/designer/` |
-| **Tester** | `tasks/tester/` |
 | **Reviewer** | `tasks/reviewer/` |
 
 Unassigned tasks live under `tasks/unassigned/`.

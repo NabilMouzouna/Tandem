@@ -16,4 +16,4 @@ Set the path below. It can be relative to the Tandem repo root or an absolute pa
 - **Relative path:** Resolved from the Tandem repo root (where this file lives). Examples: `../app`, `../my-project`, `../../code/my-app`.
 - **Absolute path:** Use a full path if you prefer, e.g. `C:/projects/my-app` or `/home/you/projects/my-app`.
 
-AI roles that write or review code (programmer, reviewer, tester) read this file and use this path as the root of the codebase. Branches and file paths in tasks/PRs are relative to the workspace.
+AI roles that write or review code (programmer, reviewer) read this file and use this path as the root of the codebase. Branches and file paths in tasks/PRs are relative to the workspace.

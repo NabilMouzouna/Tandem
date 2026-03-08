@@ -2,7 +2,7 @@
 
 > Two minds, one direction. A framework for solo developers who build with AI like a real team.
 
-You are the **Engineering Manager**. AI sessions are your **contractors** (architect, programmer, designer, reviewer, tester). This repo is the single source of truth: tasks, PRs, ADRs, and context. Your **app code** lives in a separate **workspace** directory (you set the path in `ai-context/workspace.md`).
+You are the **Engineering Manager**. AI sessions are your **contractors** (architect, programmer, designer, reviewer). This repo is the single source of truth: tasks, PRs, ADRs, and context. Your **app code** lives in a separate **workspace** directory (you set the path in `ai-context/workspace.md`).
 
 ---
 
@@ -33,15 +33,15 @@ python scripts/new_task.py
 ```
 
 - Interactive: title, description, acceptance criteria (end with `.`), type, priority. Leave **Assigned to** blank → role is inferred (e.g. “make the button work” → programmer) and the task is created in `tasks/programmer/backlog/`.
-- **Example CLI:** `python scripts/new_task.py 7 "Implement auth middleware" feature high programmer`
+- **Example CLI:** `python scripts/new_task.py "Implement auth middleware" feature high programmer`
 
 **4. Implement the task**
 
-- Move the task to `tasks/<role>/in-progress/` if needed. Create branch in **workspace**: `git checkout -b feature/TASK-007-auth-middleware`.
-- **In Cursor:** Open `.cursor/rules/programmer.mdc` + `tasks/programmer/in-progress/TASK-007.md`. Say: *"Pick up TASK-007 and implement it."*  
+- Move the task to `tasks/<role>/in-progress/` if needed (or have the AI do it when starting). Create branch in **workspace**: `git checkout -b feature/<label>`.
+- **In Cursor:** Open `.cursor/rules/programmer.mdc` + `tasks/programmer/in-progress/<label>.md`. Say: *"Pick up <label> and implement it."*  
 - AI reads `ai-context/workspace.md` and edits code only in the workspace.
 
-**5. When code is done** — Programmer creates `prs/awaiting-review/PR-XXX.md`. You set reviewer/tester, move to `prs/in-review/`, run Reviewer and Tester sessions (see table below). You approve or reject; only you merge (in the workspace repo).
+**5. When code is done** — Programmer creates `prs/awaiting-review/PR-<label>.md`. You assign a reviewer; the reviewer does code review and testing, then moves the PR to `prs/in-review/`. You approve or reject; only you merge (in the workspace repo).
 
 **6. Check status anytime**
 
@@ -49,7 +49,7 @@ python scripts/new_task.py
 python scripts/status.py
 ```
 
-- Task/PR counts and a short **Next step** (e.g. “Work on TASK-007: load programmer.mdc + …”).
+- Task/PR counts and a short **Next step** (e.g. “Work on auth-middleware: load programmer.mdc + …”).
 
 ---
 
@@ -60,7 +60,7 @@ python scripts/status.py
 | Status + next step | `python scripts/status.py` |
 | New product request (discuss with Architect) | `python scripts/request.py` |
 | New task (interactive, role inferred) | `python scripts/new_task.py` |
-| New task (CLI) | `python scripts/new_task.py 3 "Add login form" feature high designer` |
+| New task (CLI) | `python scripts/new_task.py "Add login form" feature high designer` |
 
 ---
 
@@ -69,7 +69,7 @@ python scripts/status.py
 | Session | Load | Say |
 |---------|------|-----|
 | **Discuss with Architect** | `architect.mdc` + `docs/requests/REQUEST-XXX.md` | “Discuss this request. Ask quality questions, then propose ADRs, system design, tech stack, cost/infra, and suggested tasks.” |
-| **Implement task** | `programmer.mdc` + `tasks/programmer/in-progress/TASK-XXX.md` | “Pick up TASK-XXX and implement it.” |
+| **Implement task** | `programmer.mdc` + `tasks/programmer/in-progress/<label>.md` | “Pick up <label> and implement it.” |
 | **Design UI** | `designer.mdc` + spec or task in `tasks/designer/` | “Design the UI for this spec/task.” |
 | **Review PR** | `reviewer.mdc` + `prs/in-review/PR-XXX.md` | “Review this PR.” |
 | **Test PR** | `tester.mdc` + `prs/in-review/PR-XXX.md` | “Test this PR.” |
@@ -94,7 +94,7 @@ ai-context/        stack.md, conventions.md, workspace.md — read by every AI
 docs/requests/     REQUEST-XXX.md (product ideas → discuss with Architect)
 docs/adr/          ADRs (why we chose X)
 docs/specs/        Feature specs
-tasks/<role>/      backlog | in-progress | done  (programmer, architect, designer, tester, reviewer)
+tasks/<role>/      backlog | in-progress | done  (programmer, architect, designer, reviewer)
 tasks/unassigned/  Not yet assigned
 prs/               awaiting-review | in-review | merged
 scripts/           request.py, new_task.py, status.py (Python)
@@ -109,8 +109,7 @@ scripts/           request.py, new_task.py, status.py (Python)
 | **Programmer** | `programmer.mdc` | Implement tasks; code lives in workspace. |
 | **Architect** | `architect.mdc` | Discuss requests, ADRs, system design, tech stack, cost/infra, suggest tasks. |
 | **Designer** | `designer.mdc` | UI/UX specs and mockups. |
-| **Reviewer** | `reviewer.mdc` | Code review (feedback in PR file). |
-| **Tester** | `tester.mdc` | QA and tests (report in PR file). |
+| **Reviewer** | `reviewer.mdc` | Code review and QA/testing (report in PR file); moves PR to in-review when done. |
 
 ---
 

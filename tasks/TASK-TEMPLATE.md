@@ -1,11 +1,12 @@
-# TASK-XXX: [Short Title]
+# [label]: [Short Title]
 
+**Label:** — *(kebab-case identifier, used as filename and in branches; e.g. auth-middleware)*  
 **Status:** todo | backlog | pending | in-progress | in-review | done  
 *(todo = not prioritized; backlog = ready to pick; pending = waiting on something; in-progress = active; in-review = PR open; done = completed)*  
 **Priority:** low | medium | high | critical  
 **Type:** feature | bug | refactor | chore | spike  
-**Assigned to:** — *(use role name: programmer | architect | designer | tester | reviewer; move file to tasks/<role>/backlog|in-progress|done)*  
-**Branch:** `feature/TASK-XXX-short-title`  
+**Assigned to:** — *(use role name: programmer | architect | designer | reviewer; move file to tasks/<role>/backlog|in-progress|done)*  
+**Branch:** `feature/[label]`  
 **Created:** YYYY-MM-DD  
 **Sprint:** —
 
@@ -56,6 +57,6 @@ Leave empty if you want the AI to propose its own approach.]
 
 - [ ] Code written and follows conventions
 - [ ] Tests written and passing
-- [ ] PR opened with PR-XXX.md
+- [ ] PR opened with prs/awaiting-review/PR-[label].md
 - [ ] No merge conflicts with main
 - [ ] Engineering manager approved

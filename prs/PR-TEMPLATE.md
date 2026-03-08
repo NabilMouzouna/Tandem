@@ -1,11 +1,10 @@
-# PR-XXX: [Short Title]
+# PR-[label]: [Short Title]
 
-**Task:** TASK-XXX  
-**Branch:** `feature/TASK-XXX-short-title` → `main`  
+**Task:** [label] (e.g. auth-middleware)  
+**Branch:** `feature/[label]` → `main`  
 **Author:** AI (programmer session)  
 **Status:** awaiting-review  
-**Assigned reviewer:** —  ← YOU fill this in
-**Assigned tester:** —   ← YOU fill this in  
+**Assigned reviewer:** —  ← YOU fill this in  
 **Opened:** YYYY-MM-DD
 
 ---
@@ -31,8 +30,8 @@
 ## How to Test Manually
 
 ```bash
-# 1. Pull the branch
-git checkout feature/TASK-XXX-short-title
+# 1. Pull the branch (use the branch from the PR, e.g. feature/<label>)
+git checkout <branch-from-PR>
 
 # 2. Install deps (if changed)
 pnpm install
@@ -48,7 +47,7 @@ pnpm test
 
 ## Reviewer Checklist
 
-> Reviewer fills this in
+> Reviewer fills this in (reviewer also runs tests)
 
 - [ ] Code matches ticket acceptance criteria
 - [ ] No security issues (auth, validation, exposed data)
@@ -61,17 +60,11 @@ pnpm test
 
 ## Reviewer Comments
 
-> Reviewer adds structured feedback here after review
+> Reviewer adds structured feedback and test result here after review + testing
 
 **Overall:** —
 
----
-
-## Tester Report
-
-> Tester adds findings here after testing
-
-**Result:** —
+**Test result:** —
 
 ---
 

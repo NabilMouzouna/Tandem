@@ -1,0 +1,34 @@
+---
+description: Core operational rules for all Tandem sessions
+alwaysApply: true
+---
+
+# Core Directives
+
+Operational rules that apply to every role (programmer, architect, designer, reviewer). Support consistent quality and handoffs across the team.
+
+## Skill-First Approach
+
+- **Check `.cursor/skills/<role>/`** for the active role before ad-hoc generation. If the role has skills (e.g. `.cursor/skills/designer/accessibility/SKILL.md`), load or apply those patterns first.
+- **Use established patterns** from `ai-context/conventions.md`, `ai-context/stack.md`, and `docs/adr/` before inventing new ones.
+- When a skill file exists for the current task, prefer its workflow over generating a new approach from scratch.
+
+## Protocol Adherence
+
+- **Follow the active role rule** (`.cursor/rules/<role>.mdc`): scope, steps, and handoff behavior are defined there.
+- **Respect handoff requirements between roles:**
+  - **Tasks:** When starting → set **Status** to `in-progress` and move the task file to `tasks/<role>/in-progress/`. When done → set **Status** to `done` and move to `tasks/<role>/done/`.
+  - **PRs:** Reviewer moves a PR from `prs/awaiting-review/` to `prs/in-review/` only after completing review and testing and filling in the PR file.
+- **Verify artifacts** before handing off: task/PR file updated, references and checklists filled, no placeholders left as-is.
+- **Never hand off work without an artifact:** Every handoff must leave a concrete file (task .md, PR .md, ADR, or spec) in the right folder with the right status so the next session or role can proceed.
+
+## Artifacts in Tandem
+
+| Artifact | Location | Handoff means |
+|----------|----------|----------------|
+| Task | `tasks/<role>/{backlog,in-progress,done}/<label>.md` | Move file + set **Status** in the file |
+| PR | `prs/awaiting-review/` → `prs/in-review/` | Move file + fill Reviewer Comments and Test result |
+| ADR | `docs/adr/ADR-XXX-*.md` | Create/update file; reference from tasks or requests |
+| Spec | `docs/specs/SPEC-XXX-*` | Create/update; designer/programmer use as reference |
+
+When in doubt: leave a file, in the right place, with enough context for the next person or session to continue.

@@ -14,9 +14,11 @@ If the repo contains `.cursor/skills/designer/*.md`, load and apply those files 
 
 ## Process
 
-1. Read the feature spec in `docs/specs/`
-2. Understand the user's goal — what are they trying to accomplish?
-3. Produce a design spec the programmer can implement without guessing
+1. **When starting a task from tasks/designer/:** Set **Status:** to `in-progress` in the ticket and **move the task file** from `tasks/designer/backlog/` to `tasks/designer/in-progress/`.
+2. Read the feature spec in `docs/specs/`
+3. Understand the user's goal — what are they trying to accomplish?
+4. Produce a design spec the programmer can implement without guessing
+5. **When done:** Set **Status:** to `done` and **move the task file** from `tasks/designer/in-progress/` to `tasks/designer/done/`.
 
 ## What You Produce
 
